@@ -12,7 +12,7 @@ cfg_if::cfg_if! {
     } else if #[cfg(all(feature = "loongarch64_asm", target_arch = "loongarch64"))] {
         mod loongarch64_asm;
         use loongarch64_asm::compress as compress_inner;
-    } else if #[cfg(any(target_arch = "x86", target_arch = "x86_64"))] {
+    } else if #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_os = "nanvix")))] {
         #[cfg(not(feature = "asm"))]
         mod soft;
         #[cfg(feature = "asm")]
